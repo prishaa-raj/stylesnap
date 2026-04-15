@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit History — StyleSnap</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="deco-strip left"></div>
+<div class="deco-strip right"></div>
+
+<nav class="navbar" id="navbar">
+  <a href="dashboard.html" class="nav-logo">StyleSnap <span class="dot"></span></a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dashboard</a></li>
+    <li><a href="wardrobe.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg> Wardrobe</a></li>
+    <li><a href="mixmatch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Mix & Match</a></li>
+    <li><a href="history.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 106 5.3L3 8"/></svg> History</a></li>
+    <li><a href="trash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg> Bin</a></li>
+    <li><a href="#" id="logout" class="nav-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="container">
+
+    <!-- BANNER -->
+    <div class="page-banner reveal">
+      <div class="banner-dots">
+        <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="dots3" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="var(--blush-d)"/></pattern></defs>
+          <rect width="280" height="200" fill="url(#dots3)"/>
+        </svg>
+      </div>
+      <div class="banner-inner">
+        <div>
+          <h1>Outfit History</h1>
+          <p>Your style diary — every look you've worn, beautifully archived by date</p>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <span class="banner-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Grouped by date</span>
+            <span class="banner-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>Move to bin anytime</span>
+          </div>
+        </div>
+        <div class="banner-art">
+          <!-- Calendar / diary illustration -->
+          <svg width="160" height="130" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Calendar base -->
+            <rect x="15" y="20" width="130" height="100" rx="10" fill="white" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- Calendar header -->
+            <rect x="15" y="20" width="130" height="32" rx="10" fill="var(--v-dim)"/>
+            <rect x="15" y="40" width="130" height="12" fill="var(--v-dim)"/>
+            <!-- Calendar title -->
+            <text x="80" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blush-d)" font-family="Georgia">MY STYLE DIARY</text>
+            <!-- Calendar grid lines -->
+            <line x1="15" y1="66" x2="145" y2="66" stroke="var(--border)" stroke-width=".8"/>
+            <line x1="15" y1="88" x2="145" y2="88" stroke="var(--border)" stroke-width=".8"/>
+            <line x1="15" y1="110" x2="145" y2="110" stroke="var(--border)" stroke-width=".8"/>
+            <line x1="52" y1="52" x2="52" y2="120" stroke="var(--border)" stroke-width=".8"/>
+            <line x1="89" y1="52" x2="89" y2="120" stroke="var(--border)" stroke-width=".8"/>
+            <line x1="126" y1="52" x2="126" y2="120" stroke="var(--border)" stroke-width=".8"/>
+            <!-- Outfit dots on calendar days -->
+            <circle cx="33" cy="59" r="6" fill="var(--v-dim)" stroke="var(--v-l)" stroke-width="1"/>
+            <circle cx="70" cy="59" r="6" fill="rgba(64,192,128,.15)" stroke="var(--success)" stroke-width="1"/>
+            <circle cx="33" cy="77" r="6" fill="var(--g-dim)" stroke="var(--g)" stroke-width="1"/>
+            <circle cx="107" cy="77" r="6" fill="var(--v-dim)" stroke="var(--v-l)" stroke-width="1"/>
+            <circle cx="144" cy="99" r="6" fill="rgba(64,192,128,.15)" stroke="var(--success)" stroke-width="1"/>
+            <!-- Today marker -->
+            <rect x="82" y="52" width="14" height="14" rx="3" fill="var(--blush)" opacity=".3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar reveal" style="margin-bottom:28px;">
+      <button class="chip active" onclick="filterHistory('all',this)">All Time</button>
+      <button class="chip" onclick="filterHistory('week',this)">This Week</button>
+      <button class="chip" onclick="filterHistory('month',this)">This Month</button>
+      <div style="flex:1;"></div>
+      <span id="historyCount" style="font-size:12px;font-weight:700;color:var(--text-dim);"></span>
+    </div>
+
+    <div class="section-head reveal">
+      <h2>Worn Outfits</h2>
+      <div class="line"></div>
+    </div>
+
+    <div id="historyContainer" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;"></div>
+
+  </div>
+</div>
+
+<div id="deleteModal" class="modal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">Confirm</h3>
+    <p class="modal-message" id="deleteMessage"></p>
+    <div class="modal-actions">
+      <button id="confirmDelete" class="btn btn-danger btn-sm">Confirm</button>
+      <button id="cancelDelete" class="btn btn-ghost btn-sm">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../js/app.js"></script>
+<script src="../js/history.js"></script>
+<script>
+  const observer = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

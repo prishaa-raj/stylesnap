@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wardrobe — StyleSnap</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="deco-strip left"></div>
+<div class="deco-strip right"></div>
+
+<nav class="navbar" id="navbar">
+  <a href="dashboard.html" class="nav-logo">StyleSnap <span class="dot"></span></a>
+  <ul class="nav-links">
+    <li><a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Dashboard</a></li>
+    <li><a href="wardrobe.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg> Wardrobe</a></li>
+    <li><a href="mixmatch.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Mix & Match</a></li>
+    <li><a href="history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 106 5.3L3 8"/></svg> History</a></li>
+    <li><a href="trash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg> Bin</a></li>
+    <li><a href="#" id="logout" class="nav-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="container">
+
+    <!-- RICH PAGE BANNER -->
+    <div class="page-banner">
+      <div class="banner-dots">
+        <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="var(--blush-d)"/></pattern></defs>
+          <rect width="280" height="200" fill="url(#dots)"/>
+        </svg>
+      </div>
+      <div class="banner-inner">
+        <div>
+          <h1>My Wardrobe</h1>
+          <p>Sorted by least worn — your forgotten favourites, front and centre</p>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <span class="banner-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>Sorted least-worn first</span>
+            <span class="banner-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Hover to wear or delete</span>
+          </div>
+        </div>
+        <div class="banner-art">
+          <!-- Decorative wardrobe SVG illustration -->
+          <svg width="160" height="130" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wardrobe frame -->
+            <rect x="10" y="15" width="140" height="105" rx="8" fill="white" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- Wardrobe divider -->
+            <line x1="80" y1="15" x2="80" y2="120" stroke="var(--border)" stroke-width="1"/>
+            <!-- Door handles -->
+            <circle cx="72" cy="67" r="3" fill="var(--blush-d)" opacity=".6"/>
+            <circle cx="88" cy="67" r="3" fill="var(--blush-d)" opacity=".6"/>
+            <!-- Hanger left side -->
+            <path d="M30 40 Q30 34 36 34 Q42 34 42 40" stroke="var(--v-l)" stroke-width="1.5" fill="none"/>
+            <line x1="36" y1="34" x2="36" y2="32" stroke="var(--v-l)" stroke-width="1.5"/>
+            <circle cx="36" cy="30" r="2" stroke="var(--v-l)" stroke-width="1.5" fill="none"/>
+            <!-- Shirt on hanger left -->
+            <path d="M24 40 L48 40 L46 65 Q36 68 26 65 Z" fill="var(--v-dim)" stroke="var(--v-l)" stroke-width="1" opacity=".8"/>
+            <!-- Hanger right side -->
+            <path d="M98 40 Q98 34 104 34 Q110 34 104 40" stroke="var(--success)" stroke-width="1.5" fill="none"/>
+            <line x1="104" y1="34" x2="104" y2="32" stroke="var(--success)" stroke-width="1.5"/>
+            <circle cx="104" cy="30" r="2" stroke="var(--success)" stroke-width="1.5" fill="none"/>
+            <!-- Dress on hanger right -->
+            <path d="M90 40 L118 40 L122 75 Q104 82 86 75 Z" fill="rgba(64,192,128,.15)" stroke="var(--success)" stroke-width="1" opacity=".8"/>
+            <!-- Shelf with folded clothes -->
+            <line x1="15" y1="92" x2="75" y2="92" stroke="var(--border)" stroke-width="1"/>
+            <rect x="20" y="82" width="22" height="10" rx="2" fill="var(--g-dim)" opacity=".8"/>
+            <rect x="45" y="85" width="20" height="7" rx="2" fill="var(--v-dim)" opacity=".8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD PANEL -->
+    <div class="add-panel" id="addPanelWrap" style="display:none;">
+      <div class="add-panel-head">
+        <div>
+          <h2>Add a New Piece</h2>
+          <p>Upload a photo and fill in the details to grow your wardrobe</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleAddPanel()">✕ Close</button>
+      </div>
+      <form id="clothesForm">
+        <div class="add-form">
+          <div>
+            <label class="form-label">Photo</label>
+            <div class="file-input-wrapper" id="fileWrapper">
+              <div class="up-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+              <p>Drop photo or click to browse</p>
+              <small>JPG, PNG, WEBP</small>
+              <input type="file" id="image" accept="image/*" required>
+            </div>
+            <div id="previewWrap" style="display:none;margin-top:10px;position:relative;">
+              <img id="imgPreview" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;border:1.5px solid var(--border);" alt="Preview">
+              <button type="button" onclick="clearPreview()" style="position:absolute;top:8px;right:8px;background:rgba(255,255,255,.9);border:none;color:var(--dark);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;">×</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="category" class="form-select" required>
+              <option value="">Select category</option>
+              <optgroup label="👕 Tops (paired with bottoms)">
+                <option>Top</option><option>Shirt</option><option>T-Shirt</option>
+                <option>Kurthi</option><option>Sweater</option><option>Hoodie</option>
+                <option>Jacket</option><option>Blazer</option>
+              </optgroup>
+              <optgroup label="👖 Bottoms (paired with tops)">
+                <option>Bottom</option><option>Jeans</option><option>Shorts</option><option>Skirt</option>
+              </optgroup>
+              <optgroup label="✨ Full Outfits (worn alone)">
+                <option>Dress</option><option>Saree</option><option>Ethnic</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Occasion *</label>
+            <select id="occasion" class="form-select" required>
+              <option value="">Select occasion</option>
+              <option>Casual</option><option>Formal</option>
+              <option>Ethnic</option><option>Party</option><option>Sports</option>
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label class="form-label">Primary Colour</label>
+            <select id="color" class="form-select">
+              <option value="">Select colour</option>
+              <option>Black</option><option>White</option><option>Grey</option><option>Light Grey</option><option>Dark Grey</option>
+              <option>Blue</option><option>Light Blue</option><option>Dark Blue</option><option>Navy</option>
+              <option>Red</option><option>Maroon</option><option>Crimson</option>
+              <option>Green</option><option>Olive</option><option>Mint</option>
+              <option>Yellow</option><option>Mustard</option>
+              <option>Pink</option><option>Hot Pink</option>
+              <option>Purple</option><option>Lavender</option>
+              <option>Orange</option><option>Peach</option>
+              <option>Brown</option><option>Chocolate</option>
+              <option>Beige</option><option>Cream</option>
+              <option>Multi Color</option>
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label class="form-label">Style Tag <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+            <input type="text" id="styleTag" class="form-input" placeholder="e.g. Boho, Minimal, Streetwear, Office...">
+          </div>
+          <div class="full" style="display:flex;gap:12px;padding-top:4px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add to Wardrobe
+            </button>
+            <button type="reset" class="btn btn-ghost" onclick="clearPreview()">Clear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ACTION ROW -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <button class="btn btn-primary" onclick="toggleAddPanel()" id="toggleAddBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add New Piece
+      </button>
+      <button class="btn btn-sage btn-sm" onclick="toggleWearMode()" id="wearModeBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Log Today's Outfit
+      </button>
+    </div>
+
+    <!-- WEAR MODE INFO (hidden until active) -->
+    <div id="wearModeInfo" style="display:none;margin-bottom:14px;padding:12px 18px;background:rgba(138,171,142,.12);border:1.5px solid var(--sage-l);border-radius:var(--radius);font-size:13px;font-weight:600;color:var(--sage);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><strong>Outfit Logging is ON</strong> — hover any card and click <em>Wear</em> to log it. Tops &amp; bottoms will ask you to pick a pair. Full outfits log instantly.</span>
+      </div>
+    </div>
+
+    <!-- INFO STRIP -->
+    <div class="wardrobe-info-strip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Highlighted items in <strong>blush</strong> are your least-worn pieces — rediscover them! </span>
+      <span>Hover any card to quickly <strong>wear</strong> it or move it to the bin.</span>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="chip active" onclick="filterClothes('All',this)">All</button>
+      <button class="chip" onclick="filterClothes('Top',this)">Tops</button>
+      <button class="chip" onclick="filterClothes('Bottom',this)">Bottoms</button>
+      <button class="chip" onclick="filterClothes('Full',this)">Full Outfits</button>
+      <button class="chip" onclick="filterClothes('Casual',this)">Casual</button>
+      <button class="chip" onclick="filterClothes('Formal',this)">Formal</button>
+      <button class="chip" onclick="filterClothes('Ethnic',this)">Ethnic</button>
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-box" id="searchInput" placeholder="Search colour, style, category..." oninput="searchClothes()">
+      </div>
+    </div>
+
+    <!-- GRID HEADER -->
+    <div class="section-head">
+      <h2>Pieces</h2>
+      <div class="line"></div>
+      <span class="tag" id="itemCount">0 items</span>
+    </div>
+
+    <div id="wardrobeGrid" class="wardrobe-grid"></div>
+
+  </div>
+</div>
+
+<div id="deleteModal" class="modal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">Confirm</h3>
+    <p class="modal-message" id="deleteMessage"></p>
+    <div class="modal-actions">
+      <button id="confirmDelete" class="btn btn-danger btn-sm">Confirm</button>
+      <button id="cancelDelete" class="btn btn-ghost btn-sm">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../js/app.js"></script>
+<script src="../js/wardrobe.js"></script>
+</body>
+</html>

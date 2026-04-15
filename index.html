@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleSnap — Your Digital Wardrobe</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Extra home-page styles ── */
+    .hero-visual-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .hv-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .hv-card:nth-child(2) { margin-top: 28px; }
+    .hv-card:nth-child(4) { margin-top: 28px; }
+    .hv-card-img { height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hv-card-label {
+      padding: 12px 14px;
+      font-size: 10px; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .hv-card-label span { width: 6px; height: 6px; border-radius: 50%; background: var(--blush); display: inline-block; }
+    /* Floating animation with stagger */
+    .hv-card { animation: floatY 6s ease-in-out infinite; }
+    .hv-card:nth-child(2) { animation-delay: -2s; }
+    .hv-card:nth-child(3) { animation-delay: -4s; }
+    .hv-card:nth-child(4) { animation-delay: -1s; }
+
+    /* Feature grid with images */
+    .feat-card-img { height: 100px; background: var(--warm); border-radius: var(--radius); margin-bottom: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+    /* How it works illustrations */
+    .step-img { width: 80px; height: 80px; border-radius: 50%; background: var(--warm); border: 2px solid var(--blush-l); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 14px rgba(200,90,58,.15); }
+
+    /* Review avatar photos */
+    .r-avatar-img { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid var(--blush-l); }
+
+    /* Marquee strip between sections */
+    .marquee-strip {
+      background: var(--blush);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+      font-size: 12px; font-weight: 800; letter-spacing: .14em;
+      text-transform: uppercase; color: #fff;
+    }
+    .marquee-inner span { margin: 0 24px; opacity: .7; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* Testimonial card photo strip */
+    .review-photo-strip { display: flex; gap: -6px; margin-bottom: 10px; }
+    .review-photo-strip .rph { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; margin-left: -6px; }
+    .review-photo-strip .rph:first-child { margin-left: 0; }
+
+    /* Stats with icons */
+    .hsi-icon { font-size: 24px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<div class="deco-strip left"></div>
+<div class="deco-strip right"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">StyleSnap <span class="dot"></span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="pages/login.html">Login</a></li>
+    <li><a href="pages/register.html" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="container">
+    <div class="hero-grid">
+
+      <div>
+        <div class="hero-eyebrow">✦ Your Digital Wardrobe</div>
+        <h1 class="hero-title">Dress smarter,<br><em>every single day.</em></h1>
+        <p class="hero-desc">Upload your clothes, track every outfit, discover stunning combinations — all in one beautifully crafted wardrobe. StyleSnap is your personal fashion curator.</p>
+        <div class="hero-btns">
+          <a href="pages/register.html" class="btn btn-primary" style="padding:14px 34px;font-size:14px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Start Free
+          </a>
+          <a href="#features" class="btn btn-ghost" style="padding:14px 26px;font-size:14px;">See Features</a>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="home-stats-row">
+          <div class="home-stat-item">
+            <div class="hsi-icon">👗</div>
+            <div class="hsi-num">∞</div>
+            <div class="hsi-label">Clothes</div>
+          </div>
+          <div class="home-stat-item">
+            <div class="hsi-icon">✨</div>
+            <div class="hsi-num">3</div>
+            <div class="hsi-label">Per Session</div>
+          </div>
+          <div class="home-stat-item">
+            <div class="hsi-icon">📅</div>
+            <div class="hsi-num">7</div>
+            <div class="hsi-label">Day Tracker</div>
+          </div>
+          <div class="home-stat-item">
+            <div class="hsi-icon">💛</div>
+            <div class="hsi-num">Free</div>
+            <div class="hsi-label">Always</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL — 4 fashion illustration cards -->
+      <div class="hero-visual-wrap">
+
+        <!-- Card 1: Wardrobe closet -->
+        <div class="hv-card">
+          <div class="hv-card-img" style="background:linear-gradient(160deg,#fdf4ee 0%,#f2e4d8 100%);">
+            <svg width="140" height="170" viewBox="0 0 140 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Closet frame -->
+              <rect x="8" y="12" width="124" height="148" rx="6" fill="white" stroke="#e0d0c4" stroke-width="1.5"/>
+              <line x1="70" y1="12" x2="70" y2="160" stroke="#e0d0c4" stroke-width="1"/>
+              <!-- Door handles -->
+              <circle cx="62" cy="86" r="3" fill="#c85a3a" opacity=".6"/>
+              <circle cx="78" cy="86" r="3" fill="#c85a3a" opacity=".6"/>
+              <!-- Left: hanging shirt -->
+              <line x1="35" y1="30" x2="35" y2="26" stroke="#c0a898" stroke-width="1.5"/>
+              <circle cx="35" cy="24" r="2.5" stroke="#c0a898" stroke-width="1.5" fill="none"/>
+              <path d="M24 30 Q35 26 46 30 L44 60 Q35 63 26 60Z" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1" opacity=".9"/>
+              <!-- Right: hanging dress -->
+              <line x1="100" y1="30" x2="100" y2="26" stroke="#c0a898" stroke-width="1.5"/>
+              <circle cx="100" cy="24" r="2.5" stroke="#c0a898" stroke-width="1.5" fill="none"/>
+              <path d="M88 30 Q100 26 112 30 L116 75 Q100 80 84 75Z" fill="#b8d8bc" stroke="#4a7a52" stroke-width="1" opacity=".9"/>
+              <!-- Bottom shelf items -->
+              <rect x="14" y="108" width="50" height="42" rx="3" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1"/>
+              <rect x="76" y="108" width="50" height="42" rx="3" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1"/>
+              <!-- Shoes on shelves -->
+              <ellipse cx="39" cy="142" rx="16" ry="5" fill="#c85a3a" opacity=".8"/>
+              <path d="M23 142 Q27 132 39 132 Q51 132 55 142" fill="#9e3820" opacity=".8"/>
+              <ellipse cx="101" cy="142" rx="16" ry="5" fill="#4a7a52" opacity=".8"/>
+              <path d="M85 142 Q89 132 101 132 Q113 132 117 142" fill="#3a6342" opacity=".8"/>
+              <!-- Folded clothes stack left -->
+              <rect x="18" y="110" width="42" height="8" rx="2" fill="#e0b888" opacity=".8"/>
+              <rect x="18" y="120" width="42" height="8" rx="2" fill="#f0c0a8" opacity=".8"/>
+              <rect x="18" y="130" width="42" height="8" rx="2" fill="#c85a3a" opacity=".7"/>
+              <!-- Folded right -->
+              <rect x="80" y="110" width="42" height="8" rx="2" fill="#b8d8bc" opacity=".8"/>
+              <rect x="80" y="120" width="42" height="8" rx="2" fill="#8aab8e" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="hv-card-label"><span></span>My Wardrobe</div>
+        </div>
+
+        <!-- Card 2: Outfit pairing -->
+        <div class="hv-card">
+          <div class="hv-card-img" style="background:linear-gradient(160deg,#f4f0f8 0%,#e8e0f0 100%);">
+            <svg width="140" height="170" viewBox="0 0 140 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left clothing item: blouse -->
+              <rect x="10" y="20" width="52" height="70" rx="8" fill="white" stroke="#e0d0c4" stroke-width="1"/>
+              <rect x="14" y="24" width="44" height="44" rx="5" fill="#fdf0ea"/>
+              <!-- Blouse illustration -->
+              <path d="M22 38 L18 44 L26 47 L26 62 L40 62 L40 47 L48 44 L44 38 Q36 34 28 38Z" fill="#c85a3a" stroke="#9e3820" stroke-width=".8" stroke-linejoin="round" opacity=".9"/>
+              <path d="M36 34 L36 40" stroke="#9e3820" stroke-width="1"/>
+              <!-- Top label -->
+              <rect x="14" y="74" width="44" height="10" rx="3" fill="#f5ede5"/>
+              <rect x="20" y="77" width="20" height="4" rx="2" fill="#c85a3a" opacity=".6"/>
+              <!-- Plus sign -->
+              <text x="69" y="64" font-size="22" fill="#e0d0c4" font-family="Georgia" font-weight="700" text-anchor="middle">+</text>
+              <!-- Right clothing: jeans -->
+              <rect x="78" y="20" width="52" height="70" rx="8" fill="white" stroke="#e0d0c4" stroke-width="1"/>
+              <rect x="82" y="24" width="44" height="44" rx="5" fill="#eaf0f8"/>
+              <!-- Jeans illustration -->
+              <path d="M90 36 L90 62 L100 62 L104 50 L108 62 L118 62 L118 36Z" fill="#4a7a8a" stroke="#36606e" stroke-width=".8" stroke-linejoin="round" opacity=".9"/>
+              <line x1="90" y1="36" x2="118" y2="36" stroke="#36606e" stroke-width="1.5"/>
+              <circle cx="100" cy="32" r="2" fill="#36606e" opacity=".6"/>
+              <!-- Bottom label -->
+              <rect x="82" y="74" width="44" height="10" rx="3" fill="#e8f0f5"/>
+              <rect x="88" y="77" width="20" height="4" rx="2" fill="#4a7a8a" opacity=".6"/>
+              <!-- Check badge -->
+              <circle cx="70" cy="110" r="14" fill="#4a7a52" opacity=".15" stroke="#4a7a52" stroke-width="1.5"/>
+              <polyline points="63,110 68,116 78,104" stroke="#4a7a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="70" y="135" font-size="9" fill="#4a7a52" font-weight="700" text-anchor="middle" font-family="Georgia">Perfect Match</text>
+            </svg>
+          </div>
+          <div class="hv-card-label"><span style="background:var(--sage)"></span>Mix & Match</div>
+        </div>
+
+        <!-- Card 3: Weekly calendar tracker -->
+        <div class="hv-card">
+          <div class="hv-card-img" style="background:linear-gradient(160deg,#f0f8f4 0%,#e4f2e8 100%);">
+            <svg width="140" height="170" viewBox="0 0 140 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Calendar -->
+              <rect x="12" y="18" width="116" height="134" rx="8" fill="white" stroke="#e0d0c4" stroke-width="1.5"/>
+              <!-- Calendar header -->
+              <rect x="12" y="18" width="116" height="28" rx="8" fill="#c85a3a"/>
+              <rect x="12" y="34" width="116" height="12" fill="#c85a3a"/>
+              <text x="70" y="36" font-size="11" font-weight="700" fill="white" text-anchor="middle" font-family="Georgia">OUTFIT TRACKER</text>
+              <!-- Day labels -->
+              <text x="28"  y="60" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">MON</text>
+              <text x="54"  y="60" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">TUE</text>
+              <text x="80"  y="60" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">WED</text>
+              <text x="106" y="60" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">THU</text>
+              <!-- Row 1 outfit thumbnails -->
+              <!-- Mon: worn -->
+              <rect x="16" y="64" width="24" height="30" rx="4" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1"/>
+              <path d="M20 72 L24 69 L28 72 L28 88 L20 88Z" fill="#c85a3a" opacity=".6"/>
+              <!-- Tue: worn -->
+              <rect x="42" y="64" width="24" height="30" rx="4" fill="#b8d8bc" stroke="#4a7a52" stroke-width="1"/>
+              <rect x="46" y="72" width="16" height="18" rx="2" fill="#4a7a52" opacity=".5"/>
+              <!-- Wed: worn -->
+              <rect x="68" y="64" width="24" height="30" rx="4" fill="#c8d8e8" stroke="#4a7a8a" stroke-width="1"/>
+              <path d="M72 72 L76 69 L80 72 L82 88 L70 88Z" fill="#4a7a8a" opacity=".6"/>
+              <!-- Thu: today (highlighted) -->
+              <rect x="94" y="64" width="24" height="30" rx="4" fill="white" stroke="#c85a3a" stroke-width="2"/>
+              <text x="106" y="82" font-size="16" fill="#c85a3a" text-anchor="middle" font-weight="800" font-family="Georgia">?</text>
+              <!-- Fri-Sun row -->
+              <text x="28"  y="110" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">FRI</text>
+              <text x="54"  y="110" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">SAT</text>
+              <text x="80"  y="110" font-size="7.5" fill="#b8a898" text-anchor="middle" font-weight="700">SUN</text>
+              <rect x="16"  y="114" width="24" height="30" rx="4" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1" stroke-dasharray="3,2"/>
+              <rect x="42"  y="114" width="24" height="30" rx="4" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1" stroke-dasharray="3,2"/>
+              <rect x="68"  y="114" width="24" height="30" rx="4" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- Streak badge -->
+              <rect x="100" y="108" width="36" height="40" rx="8" fill="#fffbf0" stroke="#e0b888" stroke-width="1.5"/>
+              <text x="118" y="122" font-size="16" text-anchor="middle">🔥</text>
+              <text x="118" y="136" font-size="8" fill="#a05018" font-weight="800" text-anchor="middle">3 DAY</text>
+              <text x="118" y="145" font-size="7" fill="#c0a898" text-anchor="middle">STREAK</text>
+            </svg>
+          </div>
+          <div class="hv-card-label"><span style="background:var(--sage)"></span>Weekly Tracker</div>
+        </div>
+
+        <!-- Card 4: Analytics chart -->
+        <div class="hv-card">
+          <div class="hv-card-img" style="background:linear-gradient(160deg,#fef8f0 0%,#f8ede0 100%);">
+            <svg width="140" height="170" viewBox="0 0 140 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Pie chart big -->
+              <circle cx="70" cy="78" r="46" fill="white" stroke="#e0d0c4" stroke-width="1.5"/>
+              <!-- Pie slices -->
+              <path d="M70 78 L70 32 A46 46 0 0 1 108 55Z" fill="#c85a3a" opacity=".85"/>
+              <path d="M70 78 L108 55 A46 46 0 0 1 108 101Z" fill="#e0b888" opacity=".85"/>
+              <path d="M70 78 L108 101 A46 46 0 0 1 62 123Z" fill="#4a7a52" opacity=".85"/>
+              <path d="M70 78 L62 123 A46 46 0 0 1 32 55Z" fill="#b8d8bc" opacity=".85"/>
+              <path d="M70 78 L32 55 A46 46 0 0 1 70 32Z" fill="#f0c0a8" opacity=".85"/>
+              <!-- Center hole for donut -->
+              <circle cx="70" cy="78" r="26" fill="white"/>
+              <text x="70" y="74" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">MY</text>
+              <text x="70" y="85" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">COLOURS</text>
+              <!-- Legend -->
+              <rect x="16" y="136" width="8" height="8" rx="2" fill="#c85a3a" opacity=".85"/>
+              <text x="28" y="143" font-size="8" fill="#8a7868" font-weight="600">Casual</text>
+              <rect x="64" y="136" width="8" height="8" rx="2" fill="#4a7a52" opacity=".85"/>
+              <text x="76" y="143" font-size="8" fill="#8a7868" font-weight="600">Ethnic</text>
+              <rect x="100" y="136" width="8" height="8" rx="2" fill="#e0b888" opacity=".85"/>
+              <text x="112" y="143" font-size="8" fill="#8a7868" font-weight="600">Formal</text>
+              <!-- Small bar chart strip -->
+              <text x="16" y="162" font-size="7" fill="#c0a898" font-weight="700">WORN THIS WEEK</text>
+              <rect x="16" y="152" width="16" height="8" rx="2" fill="#c85a3a" opacity=".7"/>
+              <rect x="35" y="150" width="16" height="10" rx="2" fill="#c85a3a" opacity=".7"/>
+              <rect x="54" y="148" width="16" height="12" rx="2" fill="#c85a3a" opacity=".9"/>
+              <rect x="73" y="152" width="16" height="8" rx="2" fill="#c85a3a" opacity=".5"/>
+              <rect x="92" y="150" width="16" height="10" rx="2" fill="#c85a3a" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="hv-card-label"><span style="background:var(--terra)"></span>Style Analytics</div>
+        </div>
+
+      </div><!-- end hero-visual-wrap -->
+    </div><!-- end hero-grid -->
+  </div>
+</section>
+
+<!-- ══ MARQUEE STRIP ═════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    ✦ Digital Wardrobe &nbsp;<span>·</span>&nbsp; Smart Mix & Match &nbsp;<span>·</span>&nbsp; 7-Day Tracker &nbsp;<span>·</span>&nbsp; Colour Analytics &nbsp;<span>·</span>&nbsp; Outfit History &nbsp;<span>·</span>&nbsp; Never Repeat Looks &nbsp;<span>·</span>&nbsp; Style Suggestions &nbsp;<span>·</span>&nbsp; Recycle Bin &nbsp;<span>·</span>&nbsp;
+    ✦ Digital Wardrobe &nbsp;<span>·</span>&nbsp; Smart Mix & Match &nbsp;<span>·</span>&nbsp; 7-Day Tracker &nbsp;<span>·</span>&nbsp; Colour Analytics &nbsp;<span>·</span>&nbsp; Outfit History &nbsp;<span>·</span>&nbsp; Never Repeat Looks &nbsp;<span>·</span>&nbsp; Style Suggestions &nbsp;<span>·</span>&nbsp; Recycle Bin &nbsp;<span>·</span>&nbsp;
+  </div>
+</div>
+
+<!-- ══ FEATURES ══════════════════════════════════════════ -->
+<section id="features" class="features">
+  <div class="container">
+    <div class="sec-eye">Everything You Need</div>
+    <h2 class="sec-h">Built for style-conscious you</h2>
+    <p class="sec-sub">Every feature crafted to elevate your daily dressing ritual.</p>
+
+    <div class="feat-grid">
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wardrobe with 3 hanging items -->
+            <rect x="15" y="8" width="150" height="72" rx="6" fill="#fdf8f4" stroke="#e0d0c4" stroke-width="1.2"/>
+            <line x1="90" y1="8" x2="90" y2="80" stroke="#e0d0c4" stroke-width=".8"/>
+            <line x1="15" y1="30" x2="165" y2="30" stroke="#e0d0c4" stroke-width=".8"/>
+            <!-- Hanger 1 -->
+            <path d="M42 16 Q42 10 48 10 Q54 10 48 16" stroke="#c0a898" stroke-width="1.2" fill="none"/>
+            <line x1="48" y1="10" x2="48" y2="8" stroke="#c0a898" stroke-width="1.2"/>
+            <path d="M34 16 L62 16 L60 42 Q48 45 36 42Z" fill="#c85a3a" opacity=".8" stroke="#9e3820" stroke-width=".8"/>
+            <!-- Hanger 2 -->
+            <path d="M87 16 Q87 10 90 10 Q93 10 93 16" stroke="#c0a898" stroke-width="1.2" fill="none"/>
+            <path d="M78 16 L102 16 L105 50 Q90 54 75 50Z" fill="#b8d8bc" opacity=".8" stroke="#4a7a52" stroke-width=".8"/>
+            <!-- Hanger 3 -->
+            <path d="M132 16 Q132 10 138 10 Q144 10 138 16" stroke="#c0a898" stroke-width="1.2" fill="none"/>
+            <path d="M124 16 L152 16 L150 42 Q138 45 126 42Z" fill="#e0b888" opacity=".8" stroke="#a05018" stroke-width=".8"/>
+            <!-- Folded stacks bottom -->
+            <rect x="20" y="58" width="30" height="6" rx="2" fill="#f0c0a8" opacity=".8"/>
+            <rect x="20" y="66" width="30" height="6" rx="2" fill="#c85a3a" opacity=".7"/>
+            <rect x="57" y="58" width="26" height="6" rx="2" fill="#b8d8bc" opacity=".8"/>
+            <rect x="57" y="66" width="26" height="6" rx="2" fill="#4a7a52" opacity=".7"/>
+            <rect x="95" y="58" width="30" height="6" rx="2" fill="#c8d8e8" opacity=".8"/>
+            <rect x="95" y="66" width="30" height="6" rx="2" fill="#4a7a8a" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg></div>
+        <h3>Digital Wardrobe</h3>
+        <p>Upload every piece — tops, bottoms, sarees, kurtas. Tag by colour, occasion, and style. Your full closet, digitised and perfectly sorted by least-worn first.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Two clothing cards + connection line -->
+            <rect x="18" y="10" width="52" height="68" rx="8" fill="white" stroke="#e0d0c4" stroke-width="1.2"/>
+            <rect x="110" y="10" width="52" height="68" rx="8" fill="white" stroke="#e0d0c4" stroke-width="1.2"/>
+            <!-- Left: shirt -->
+            <rect x="22" y="14" width="44" height="44" rx="5" fill="#fdf0ea"/>
+            <path d="M30 26 L26 32 L34 35 L34 52 L46 52 L46 35 L54 32 L50 26 Q42 22 34 26Z" fill="#c85a3a" stroke="#9e3820" stroke-width=".8" opacity=".9"/>
+            <!-- Right: jeans -->
+            <rect x="114" y="14" width="44" height="44" rx="5" fill="#eaf0f8"/>
+            <path d="M122 24 L122 52 L132 52 L136 40 L140 52 L150 52 L150 24Z" fill="#4a6a8a" stroke="#36506e" stroke-width=".8" opacity=".9"/>
+            <line x1="122" y1="24" x2="150" y2="24" stroke="#36506e" stroke-width="1.5"/>
+            <!-- Connection arrow -->
+            <line x1="72" y1="42" x2="108" y2="42" stroke="#c85a3a" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="108,38 116,42 108,46" fill="#c85a3a"/>
+            <!-- Check badge on right card -->
+            <circle cx="136" cy="68" r="10" fill="#4a7a52" stroke="white" stroke-width="1.5"/>
+            <polyline points="130,68 134,72 142,62" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <!-- Labels -->
+            <rect x="22" y="64" width="44" height="8" rx="3" fill="#f5ede5"/>
+            <rect x="114" y="64" width="44" height="8" rx="3" fill="#e8f0f5"/>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Smart Mix & Match</h3>
+        <p>Tops only pair with bottoms. Sarees and dresses are never wrongly mixed. Get colour-scored combinations that actually work — 3 per session.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 7-day strip -->
+            <text x="90" y="14" font-size="8" fill="#b8a898" text-anchor="middle" font-weight="700" font-family="sans-serif">THIS WEEK</text>
+            <!-- Day boxes -->
+            <rect x="10"  y="20" width="20" height="56" rx="5" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1.2"/>
+            <rect x="34"  y="20" width="20" height="56" rx="5" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1.2"/>
+            <rect x="58"  y="20" width="20" height="56" rx="5" fill="#b8d8bc" stroke="#4a7a52" stroke-width="1.2"/>
+            <rect x="82"  y="20" width="20" height="56" rx="5" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1.2"/>
+            <!-- Today highlight -->
+            <rect x="106" y="16" width="20" height="64" rx="5" fill="white" stroke="#c85a3a" stroke-width="2"/>
+            <text x="116" y="46" font-size="9" fill="#c85a3a" text-anchor="middle" font-weight="800">TO</text>
+            <text x="116" y="57" font-size="9" fill="#c85a3a" text-anchor="middle" font-weight="800">DAY</text>
+            <!-- Future -->
+            <rect x="130" y="20" width="20" height="56" rx="5" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1" stroke-dasharray="3,2"/>
+            <rect x="154" y="20" width="16" height="56" rx="5" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1" stroke-dasharray="3,2"/>
+            <!-- Tiny outfit thumbnails in worn days -->
+            <path d="M12 34 L14 31 L16 34 L16 46 L12 46Z" fill="#c85a3a" opacity=".6"/>
+            <path d="M12 50 L20 50 L18 56 L14 56Z" fill="#9e3820" opacity=".5"/>
+            <path d="M36 34 L38 31 L40 34 L40 46 L36 46Z" fill="#c85a3a" opacity=".6"/>
+            <rect x="60" y="34" width="16" height="20" rx="2" fill="#4a7a52" opacity=".5"/>
+            <path d="M84 34 L86 31 L88 34 L88 46 L84 46Z" fill="#c85a3a" opacity=".6"/>
+            <!-- Alert warning icon -->
+            <circle cx="160" cy="10" r="8" fill="#c85a3a" opacity=".15" stroke="#c85a3a" stroke-width="1"/>
+            <text x="160" y="14" font-size="10" text-anchor="middle">⚠</text>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Outfit Tracking</h3>
+        <p>Log every outfit. Get a smart alert if you try to repeat a combination worn in the past 7 days. Your personal no-repeat style shield.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bar chart -->
+            <line x1="20" y1="80" x2="165" y2="80" stroke="#e0d0c4" stroke-width="1"/>
+            <line x1="20" y1="10" x2="20" y2="80" stroke="#e0d0c4" stroke-width="1"/>
+            <!-- Bars -->
+            <rect x="30"  y="44" width="18" height="36" rx="4" fill="#f0c0a8" opacity=".9"/>
+            <rect x="54"  y="28" width="18" height="52" rx="4" fill="#c85a3a" opacity=".9"/>
+            <rect x="78"  y="36" width="18" height="44" rx="4" fill="#e0b888" opacity=".9"/>
+            <rect x="102" y="52" width="18" height="28" rx="4" fill="#b8d8bc" opacity=".9"/>
+            <rect x="126" y="20" width="18" height="60" rx="4" fill="#c85a3a" opacity=".7"/>
+            <rect x="150" y="44" width="14" height="36" rx="4" fill="#f0c0a8" opacity=".7"/>
+            <!-- Value labels -->
+            <text x="39"  y="40" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">3</text>
+            <text x="63"  y="24" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">5</text>
+            <text x="87"  y="32" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">4</text>
+            <text x="111" y="48" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">2</text>
+            <text x="135" y="16" font-size="8" fill="#8a7868" text-anchor="middle" font-weight="700">6</text>
+            <!-- Trend line -->
+            <polyline points="39,44 63,28 87,36 111,52 135,20 157,44" stroke="#c85a3a" stroke-width="2" fill="none" stroke-dasharray="4,3" opacity=".7"/>
+            <!-- Day labels -->
+            <text x="39"  y="87" font-size="7" fill="#b8a898" text-anchor="middle" font-weight="600">M</text>
+            <text x="63"  y="87" font-size="7" fill="#b8a898" text-anchor="middle" font-weight="600">T</text>
+            <text x="87"  y="87" font-size="7" fill="#b8a898" text-anchor="middle" font-weight="600">W</text>
+            <text x="111" y="87" font-size="7" fill="#b8a898" text-anchor="middle" font-weight="600">T</text>
+            <text x="135" y="87" font-size="7" fill="#b8a898" text-anchor="middle" font-weight="600">F</text>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Style Analytics</h3>
+        <p>Colour charts, most-worn leaderboard, weekly activity bars — understand your wardrobe patterns and evolve your personal style.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sun/morning motif -->
+            <circle cx="90" cy="45" r="30" fill="#fffbf0" stroke="#e0b888" stroke-width="1.5"/>
+            <!-- Sun rays -->
+            <line x1="90" y1="8"  x2="90" y2="18" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="90" y1="72" x2="90" y2="82" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="53" y1="45" x2="43" y2="45" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="127" y1="45" x2="137" y2="45" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="64" y1="19" x2="57" y2="12" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="116" y1="71" x2="123" y2="78" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="116" y1="19" x2="123" y2="12" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <line x1="64" y1="71" x2="57" y2="78" stroke="#e0b888" stroke-width="2" stroke-linecap="round"/>
+            <!-- Inside: mini outfit suggestion -->
+            <rect x="70" y="28" width="20" height="16" rx="3" fill="#c85a3a" opacity=".7"/>
+            <rect x="72" y="46" width="16" height="14" rx="3" fill="#4a6a8a" opacity=".7"/>
+            <!-- Star sparkles -->
+            <text x="55" y="40" font-size="12">✦</text>
+            <text x="112" y="55" font-size="10">✦</text>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Daily Suggestion</h3>
+        <p>Wake up to a fresh curated outfit suggestion every morning, prioritising pieces you haven't worn recently so nothing gathers dust.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-card-img">
+          <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Recycle bin illustration -->
+            <rect x="50" y="28" width="80" height="54" rx="8" fill="#faf8f5" stroke="#e0d0c4" stroke-width="1.5"/>
+            <!-- Bin lid -->
+            <rect x="42" y="18" width="96" height="14" rx="6" fill="#f0c0a8" stroke="#c85a3a" stroke-width="1.5"/>
+            <path d="M68 18 Q70 10 72 18" stroke="#c85a3a" stroke-width="1.5" fill="none"/>
+            <path d="M88 18 Q90 10 92 18" stroke="#c85a3a" stroke-width="1.5" fill="none"/>
+            <path d="M108 18 Q110 10 112 18" stroke="#c85a3a" stroke-width="1.5" fill="none"/>
+            <!-- Bin lines -->
+            <line x1="72" y1="38" x2="70" y2="72" stroke="#c0b0a8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="90" y1="38" x2="90" y2="72" stroke="#c0b0a8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="108" y1="38" x2="110" y2="72" stroke="#c0b0a8" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Restore arrow badge -->
+            <circle cx="148" cy="34" r="16" fill="#4a7a52" opacity=".12" stroke="#4a7a52" stroke-width="1.5"/>
+            <path d="M140 34 A8 8 0 0 1 156 34" stroke="#4a7a52" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <polygon points="156,28 156,36 148,34" fill="#4a7a52"/>
+            <text x="148" y="58" font-size="7" fill="#4a7a52" font-weight="800" text-anchor="middle">RESTORE</text>
+            <!-- Clothes sticking out -->
+            <path d="M52 32 Q55 22 62 24 Q60 32 52 32Z" fill="#c85a3a" opacity=".6"/>
+            <path d="M115 28 Q122 18 130 20 Q128 28 115 28Z" fill="#b8d8bc" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
+        <h3>Smart Recycle Bin</h3>
+        <p>Nothing deleted is gone forever. Restore clothing or outfit history anytime. Permanently delete only when you're completely sure.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══════════════════════════════════════ -->
+<section id="how" class="how">
+  <div class="container">
+    <div class="sec-eye">Getting Started</div>
+    <h2 class="sec-h">Three steps to style mastery</h2>
+    <p class="sec-sub" style="margin-bottom:72px;">From wardrobe chaos to curated perfection in minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-img">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M34 6L24 4a6 6 0 01-12 0L6 6a3 3 0 00-2 3.3l.9 5.4a1.5 1.5 0 001.5 1.3H9v15a3 3 0 003 3h12a3 3 0 003-3V16h2.6a1.5 1.5 0 001.5-1.3l.9-5.4A3 3 0 0034 6z" fill="#c85a3a" opacity=".2" stroke="#c85a3a" stroke-width="1.5"/>
+            <path d="M26 6 L30 20 M14 6 L10 20" stroke="#c85a3a" stroke-width="1" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="step-num">01</div>
+        <h3>Upload Your Closet</h3>
+        <p>Add photos of your tops, bottoms, sarees, kurtas. Tag each with category, colour, and occasion. Your wardrobe shows least-worn items first.</p>
+      </div>
+      <div class="step">
+        <div class="step-img">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="14" height="28" rx="4" fill="#c85a3a" opacity=".2" stroke="#c85a3a" stroke-width="1.5"/>
+            <text x="11" y="23" font-size="12" text-anchor="middle" fill="#c85a3a" font-weight="700">+</text>
+            <rect x="22" y="6" width="14" height="28" rx="4" fill="#4a7a52" opacity=".2" stroke="#4a7a52" stroke-width="1.5"/>
+            <text x="29" y="23" font-size="12" text-anchor="middle" fill="#4a7a52" font-weight="700">+</text>
+          </svg>
+        </div>
+        <div class="step-num">02</div>
+        <h3>Generate Outfits</h3>
+        <p>Use Mix & Match to instantly create perfect outfit combinations. Pin a specific piece and find its ideal match. Only 3 per session — so you choose wisely.</p>
+      </div>
+      <div class="step">
+        <div class="step-img">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="32" height="32" rx="6" fill="#e0b888" opacity=".2" stroke="#a05018" stroke-width="1.5"/>
+            <line x1="4" y1="14" x2="36" y2="14" stroke="#a05018" stroke-width="1" opacity=".5"/>
+            <circle cx="12" cy="22" r="3" fill="#c85a3a" opacity=".7"/>
+            <circle cx="20" cy="22" r="3" fill="#c85a3a" opacity=".7"/>
+            <circle cx="28" cy="22" r="3" fill="#c85a3a" opacity=".4"/>
+            <circle cx="20" cy="30" r="3" fill="#4a7a52" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="step-num">03</div>
+        <h3>Track & Evolve</h3>
+        <p>Log outfits, explore analytics, see repeat alerts. StyleSnap learns what works for your wardrobe and keeps your style fresh every single day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ═══════════════════════════════════════════ -->
+<section id="reviews" class="reviews">
+  <div class="container">
+    <div class="sec-eye">What They Say</div>
+    <h2 class="sec-h">Loved by style enthusiasts</h2>
+    <p class="sec-sub" style="margin-bottom:48px;">Real wardrobes, real transformations.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"I discovered I had 40+ tops and was only using 10 of them. StyleSnap shows least-worn items first — now I love my entire wardrobe again."</p>
+        <div class="r-author">
+          <div class="r-avatar-img">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" fill="#f0c0a8"/>
+              <circle cx="20" cy="15" r="8" fill="#c85a3a" opacity=".6"/>
+              <ellipse cx="20" cy="36" rx="14" ry="10" fill="#c85a3a" opacity=".6"/>
+            </svg>
+          </div>
+          <div><div class="r-name">Priya S.</div><div class="r-role">Fashion enthusiast, Chennai</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"The Mix & Match never wrongly pairs my sarees with jeans. It actually understands full outfits. And the colour compatibility scoring is genuinely smart."</p>
+        <div class="r-author">
+          <div class="r-avatar-img">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" fill="#b8d8bc"/>
+              <circle cx="20" cy="15" r="8" fill="#4a7a52" opacity=".6"/>
+              <ellipse cx="20" cy="36" rx="14" ry="10" fill="#4a7a52" opacity=".6"/>
+            </svg>
+          </div>
+          <div><div class="r-name">Rahul M.</div><div class="r-role">Regular user, Bangalore</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"I used to spend 20 minutes choosing what to wear. StyleSnap's daily suggestion and repeat-tracker changed that completely. It's the first thing I open."</p>
+        <div class="r-author">
+          <div class="r-avatar-img">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" fill="#e8c8a0"/>
+              <circle cx="20" cy="15" r="8" fill="#a05018" opacity=".6"/>
+              <ellipse cx="20" cy="36" rx="14" ry="10" fill="#a05018" opacity=".6"/>
+            </svg>
+          </div>
+          <div><div class="r-name">Aishwarya K.</div><div class="r-role">Student, Mumbai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ═══════════════════════════════════════════════ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="sec-eye">Questions & Answers</div>
+    <h2 class="sec-h">FAQ</h2>
+    <p class="sec-sub" style="margin-bottom:44px;">Everything you need to know.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is a digital wardrobe?<span class="faq-ic">+</span></button>
+        <div class="faq-a"><p>A digital wardrobe is a virtual catalog of all your clothing. You upload photos and tag each piece. StyleSnap then helps you organise, track, and get the most out of everything you own — without opening your actual closet.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does the Mix & Match session limit work?<span class="faq-ic">+</span></button>
+        <div class="faq-a"><p>Each login session gives you 3 Mix & Match generations. If you want more, simply log out and log back in. The session counter only decrements when a genuinely new, never-worn combination is successfully generated — never wasted on repeats.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Will sarees or dresses be wrongly paired with bottoms?<span class="faq-ic">+</span></button>
+        <div class="faq-a"><p>Never. StyleSnap knows that Sarees, Dresses, and Ethnic full outfits are complete looks. They are always displayed and suggested as standalone outfits — never mixed with separate tops or bottoms.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What happens when I delete something?<span class="faq-ic">+</span></button>
+        <div class="faq-a"><p>Deleted items go to the Recycle Bin first — not permanently removed. You can restore clothing or outfit history at any time. Permanent deletion only happens when you choose it from the bin.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is StyleSnap free?<span class="faq-ic">+</span></button>
+        <div class="faq-a"><p>Yes, completely free. All data is stored locally in your browser — your wardrobe is always private and accessible without any subscription or account fees.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ════════════════════════════════════════════════ -->
+<section class="cta">
+  <div class="container">
+    <h2>Start your <em>style journey</em></h2>
+    <p>Your most organised, inspiring wardrobe awaits.</p>
+    <div class="cta-btns">
+      <a href="pages/register.html" class="btn btn-primary" style="padding:16px 44px;font-size:15px;">Create Free Account</a>
+      <a href="pages/login.html" class="btn btn-ghost" style="padding:16px 32px;font-size:15px;">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">StyleSnap <span class="dot"></span></div>
+      <div class="footer-copy">© 2026 StyleSnap. Your wardrobe, perfected.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item'), open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(e => e.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+// Scroll reveals
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+}), { threshold: .08 });
+document.querySelectorAll('.feat-card, .step, .review-card, .home-stat-item').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .55s ease, transform .55s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
